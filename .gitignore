@@ -1,0 +1,22 @@
+# IntelliJ project files
+.idea/
+!.idea/workspace.xml
+!.idea/tasks.xml
+# Gradle files
+.gradle/
+build/
+# Maven files
+target/
+# Compiled output
+out/
+# Project-specific module files
+*.iml
+# Mac specific files
+.DS_Store
+# Java class files
+*.class
+# Log files
+*.log
+# Temporary files
+temp/
+tmp/
