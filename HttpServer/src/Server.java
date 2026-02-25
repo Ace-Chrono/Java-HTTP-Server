@@ -55,19 +55,41 @@ public class Server {
                     }
                     switch (requestLine.getFirst()) {
                         case "GET":
-                            statusLine = "HTTP/1.1 200 OK";
-                            responseHeaders.add("Content-Type: application/json");
-                            body = db.toString();
-                            responseHeaders.add("Content-Length: " + body.length());
+                            switch (requestLine.get(1)) {
+                                case "/users":
+                                    statusLine = "HTTP/1.1 200 OK";
+                                    responseHeaders.add("Content-Type: application/json");
+                                    body = db.toString();
+                                    responseHeaders.add("Content-Length: " + body.length());
+                                    break;
+                                case "/status":
+                                    statusLine = "HTTP/1.1 200 OK";
+                                    responseHeaders.add("Content-Type: application/json");
+                                    body = "Server is running!";
+                                    responseHeaders.add("Content-Length: " + body.length());
+                                    break;
+                            }
                             break;
                         case "POST":
-                            char[] toAdd = new char[contentLength];
-                            bufferedReader.read(toAdd, 0, contentLength);
-                            statusLine = "HTTP/1.1 201 Created";
-                            db.put(db.size(), String.valueOf(toAdd));
-                            responseHeaders.add("Content-Type: application/json");
-                            body = "201 Created";
-                            responseHeaders.add("Content-Length: " + body.length());
+                            switch (requestLine.get(1)) {
+                                case "/echo":
+                                    char[] toEcho = new char[contentLength];
+                                    bufferedReader.read(toEcho, 0, contentLength);
+                                    statusLine = "HTTP/1.1 201 Created";
+                                    responseHeaders.add("Content-Type: application/json");
+                                    body = String.valueOf(toEcho);
+                                    responseHeaders.add("Content-Length: " + body.length());
+                                    break;
+                                case "/":
+                                    char[] toAdd = new char[contentLength];
+                                    bufferedReader.read(toAdd, 0, contentLength);
+                                    statusLine = "HTTP/1.1 201 Created";
+                                    db.put(db.size(), String.valueOf(toAdd));
+                                    responseHeaders.add("Content-Type: application/json");
+                                    body = "201 Created";
+                                    responseHeaders.add("Content-Length: " + body.length());
+                                    break;
+                            }
                             break;
                         case "PUT":
                             char[] toUpdate = new char[contentLength];
